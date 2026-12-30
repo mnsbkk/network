@@ -1,27 +1,27 @@
 {% extends 'network/layout.html' %}
 
+{% block title %}Sign in{% endblock %}
+
 {% block body %}
-
-<div class="login-form col">
-<form action="{% url 'login_user' %}" method="post">
-    {% csrf_token %}
-                    <div  class=" card col border border-white shadow-lg p-3 mb-5 bg-white ">
-                       <div class="header">
-                        <h3>Login</h3>
-                       </div>
-                       
-                       <input name="username" class="username-input" type="text" placeholder="Type your username">
-                       <input name="password" class="password-input" type="password" placeholder="Type your password">
-                       <div class="footer">
-                           <button class="loginbutton btn btn-primary">Login</button>
-                       </div>
-                       <div>{{ message }}</div>
-                           <div>
-                            <p class="register">Not registered yet? <a href="{% url 'register_user' %}">Register</a></p>
-                           </div>
-                    </div>
-                    
-                  </form>
-                </div>
-
+<section class="auth-shell">
+    <div class="auth-card surface-card">
+        <p class="eyebrow"><i class="bi bi-chat-heart me-1" aria-hidden="true"></i>WELCOME BACK</p>
+        <h1>Good to see you.</h1>
+        <p class="auth-intro">Sign in and catch up with your community.</p>
+        <form action="{% url 'login_user' %}" method="post">
+            {% csrf_token %}
+            {% if message %}<div class="alert alert-danger" role="alert">{{ message }}</div>{% endif %}
+            <div class="mb-3">
+                <label class="form-label" for="username">Username</label>
+                <input id="username" name="username" class="form-control" type="text" autocomplete="username" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input id="password" name="password" class="form-control" type="password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Sign in</button>
+        </form>
+        <p class="text-center mt-4 mb-0">New here? <a class="auth-link" href="{% url 'register_user' %}">Create an account</a></p>
+    </div>
+</section>
 {% endblock %}

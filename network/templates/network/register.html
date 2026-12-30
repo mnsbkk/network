@@ -1,16 +1,20 @@
 {% extends 'network/layout.html' %}
 {% load crispy_forms_tags %}
+
+{% block title %}Join Network{% endblock %}
+
 {% block body %}
-
-<div class="registration-form">
-    <p style="text-align: center; font-weight: bold">{{message}}</p>
-    <form action="{% url 'register_user' %}" method="post">
-        {% csrf_token %}
-        {{ registerform|crispy }}
-        <input class="btn btn-success" type="submit" value="Register">
-    </form>
-</div>
-
-
-
+<section class="auth-shell">
+    <div class="auth-card surface-card">
+        <p class="eyebrow"><i class="bi bi-stars me-1" aria-hidden="true"></i>MAKE YOURSELF AT HOME</p>
+        <h1>Join your community.</h1>
+        <p class="auth-intro">Create an account to share and follow along.</p>
+        <form action="{% url 'register_user' %}" method="post">
+            {% csrf_token %}
+            {{ registerform|crispy }}
+            <button class="btn btn-primary w-100 mt-2" type="submit">Create account</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Already a member? <a class="auth-link" href="{% url 'login_user' %}">Sign in</a></p>
+    </div>
+</section>
 {% endblock %}

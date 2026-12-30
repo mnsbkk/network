@@ -1,17 +1,24 @@
+"""Database models for the network application."""
+
 from django.db import models
-from django.contrib.auth.models import AbstractUser, User
-# Create your models here.
+from django.utils import timezone
+
+
+DEFAULT_PROFILE_IMAGE = (
+    "https://az-pe.com/wp-content/uploads/2018/05/"
+    "blank-profile-picture-973460_960_720-200x200.png"
+)
 
 class NetworkUser(models.Model):
-    username = models.CharField(max_length=30)
+    username = models.CharField(max_length=30, unique=True)
     profile = models.CharField(max_length=100)
     image = models.URLField()
-    followers = models.IntegerField(default=0)
-    followings = models.IntegerField(default=0)
-    posts = models.IntegerField(default=0)
+    followers = models.PositiveIntegerField(default=0)
+    followings = models.PositiveIntegerField(default=0)
+    posts = models.PositiveIntegerField(default=0)
 
     class Meta:
-        app_label = 'network'
+        ordering = ("username",)
 
     def __str__(self):
         return f"{self.id} {self.username} has {self.followers} {self.followings} and {self.posts} posts"
@@ -30,14 +37,15 @@ class NetworkUser(models.Model):
 
 
 class Posts(models.Model):
-    poster = models.CharField(max_length=30)
-    image = models.URLField(default="https://az-pe.com/wp-content/uploads/2018/05/blank-profile-picture-973460_960_720-200x200.png")
-    post = models.CharField(max_length=1000)
+    poster = models.CharField(max_length=30, db_index=True)
+    image = models.URLField(default=DEFAULT_PROFILE_IMAGE)
+    post = models.TextField(max_length=1000)
     timestamp = models.DateTimeField(auto_now_add=True)
-    total_likes = models.IntegerField(default=0)
+    total_likes = models.PositiveIntegerField(default=0)
 
     class Meta:
-        app_label = 'network'
+        ordering = ("-timestamp",)
+        indexes = [models.Index(fields=("poster", "-timestamp"), name="post_poster_time_idx")]
 
     def __str__(self):
         return f"{self.id} {self.poster} {self.image} {self.post} {self.timestamp} {self.total_likes}"
@@ -48,7 +56,7 @@ class Posts(models.Model):
             "poster": self.poster,
             "image": self.image,
             "post": self.post,
-            "timestamp": self.timestamp.strftime("%b %d %Y, %I:%M %p"),
+            "timestamp": timezone.localtime(self.timestamp).strftime("%b %d %Y, %I:%M %p"),
             "total_likes": self.total_likes
 
         }
@@ -60,7 +68,10 @@ class Follow(models.Model):
     status = models.BooleanField(default=False)
 
     class Meta:
-        app_label = 'network'
+        constraints = [
+            models.UniqueConstraint(fields=("follower", "following"), name="unique_follow_relation"),
+        ]
+        indexes = [models.Index(fields=("follower", "status"), name="follow_follower_status_idx")]
 
     def __str__(self):
         return f" {self.id} Follower {self.follower} is following {self.following} = {self.status}"
@@ -80,7 +91,10 @@ class Likes(models.Model):
     status = models.BooleanField(default=False)
 
     class Meta:
-        app_label = 'network'
+        constraints = [
+            models.UniqueConstraint(fields=("liker", "post_id"), name="unique_like_relation"),
+        ]
+        indexes = [models.Index(fields=("post_id", "status"), name="like_post_status_idx")]
 
     def __str__(self):
         return f"{self.id} {self.liker} {self.post_id} {self.status}"

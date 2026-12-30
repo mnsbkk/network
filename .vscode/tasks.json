@@ -1,0 +1,32 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup Django environment",
+            "type": "shell",
+            "command": "python -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt && .venv/bin/python manage.py migrate",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run Django app",
+            "type": "shell",
+            "command": ".venv/bin/python",
+            "args": ["manage.py", "runserver", "127.0.0.1:8000"],
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "django",
+                "pattern": {
+                    "regexp": "^.*$",
+                    "file": 1,
+                    "location": 1,
+                    "message": 3
+                },
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": "Performing system checks",
+                    "endsPattern": "Starting development server"
+                }
+            }
+        }
+    ]
+}

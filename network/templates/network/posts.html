@@ -1,85 +1,68 @@
 {% extends 'network/layout.html' %}
 
+{% block title %}Your community{% endblock %}
+
 {% block body %}
-
- <div class="container">
-            <div class="row main">
-               <div class="sidebar card border border-white shadow-lg p-3 mb-5 bg-white ">
-                   <img src="https://image.shutterstock.com/image-vector/human-icon-people-picture-profile-260nw-1013500675.jpg" class="rounded mx-auto d-block profileimage" alt="...">
-                   <p class="profile-title">Name</p>
-                   <button  class="followbutton btn btn-secondary">Follow</button>
-                     <table class="table border-less">
-                          <thead>
-                            <tr>
-                              <th scope="col">Followers</th>
-                              <th class="followers-counter" scope="col">0</th>
-                            </tr>
-                            <tr>
-                              <th>Following</th>
-                              <th class="following-counter">0</th>
-                            </tr>
-                            <tr>
-                              <th>Posts</th>
-                              <th class="posts-counter">0</th>
-                            </tr>
-                          </thead>
-                     </table>
-               </div> 
-               
-        <div class="col postbar">
-            
-            <div class="posttextarea ">
-                        
-                        <div  class="card col border border-white shadow-lg p-3 mb-5 bg-white">
-                           <textarea class="textarea" placeholder="What are you thinking about?"></textarea>
-                           <div class="footer">
-                               <div class="like">
-                                   <p class="btn btn-primary postbutton">Post</p>
-                               </div>
-                           </div>
-                       </div>
-                    </div>
-
-            <div id="card-holder" class="col">
- 
-                
-                   <!--<div  class=" card col border border-white shadow-lg p-3 mb-5 bg-white ">-->
-                   <!--    <div class="header">-->
-                   <!--     <img class="titleimage" src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg" />-->
-                   <!--    <p class="title">Title</p>-->
-                   <!--    </div>-->
-                       
-                   <!--    <p class="time">12:00 PM</p>-->
-                   <!--    <p class="body">Body</p>-->
-                   <!--    <div class="footer">-->
-                   <!--        <div class="like">-->
-                   <!--            <p>Like</p>-->
-                   <!--        </div>-->
-                   <!--        <div class="edit">-->
-                   <!--            <p>Edit</p>-->
-                   <!--        </div>-->
-                   <!--    </div>-->
-                   <!--</div>-->
-
-                   
-            </div>
-            
-            
-            <nav class="pagination-nav" aria-label="...">
-                  <ul class="pagination">
-                   <!--here go the pagination pages-->
-                  </ul>
-            </nav>
-            
-            
-            
-            
-            
-            </div>
-        </div>
-    
+<section class="feed-heading">
+    <div>
+        <p class="eyebrow"><i class="bi bi-stars me-1" aria-hidden="true"></i>YOUR COMMUNITY</p>
+        <h1>Good things happen <span>when we connect.</span></h1>
+        <p class="feed-subtitle">A place for your thoughts, updates, and the people you care about.</p>
     </div>
+    <button class="btn btn-outline-primary refresh-feed" type="button">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Refresh
+    </button>
+</section>
 
+<div class="row g-4 feed-layout">
+    <aside class="col-lg-4 col-xl-3">
+        <section class="profile-card surface-card">
+            <div class="profile-cover"></div>
+            <img class="profileimage profile-avatar" src="" alt="Profile avatar">
+            <div class="profile-content">
+                <p class="eyebrow mb-1">PROFILE</p>
+                <h2 class="profile-title">Community member</h2>
+                <p class="profile-hint">Find your people and stay in the loop.</p>
+                <button class="followbutton btn btn-primary w-100" type="button">Follow</button>
+                <div class="profile-stats">
+                    <div><strong class="followers-counter">0</strong><span>Followers</span></div>
+                    <div><strong class="following-counter">0</strong><span>Following</span></div>
+                    <div><strong class="posts-counter">0</strong><span>Posts</span></div>
+                </div>
+            </div>
+        </section>
+        <div class="community-note surface-card">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>
+            <div><strong>Good conversations start here.</strong><p>Be kind, be curious, be you.</p></div>
+        </div>
+    </aside>
 
+    <section class="col-lg-8 col-xl-9" aria-label="Community feed">
+        <div class="feed-toolbar">
+            <div>
+                <h2 class="section-title">Community feed</h2>
+                <p class="section-caption">The latest from your corner of the network.</p>
+            </div>
+            <label class="feed-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <span class="visually-hidden">Search posts</span>
+                <input id="feed-search" type="search" placeholder="Search posts…" autocomplete="off">
+            </label>
+        </div>
 
+        <section class="composer-card surface-card posttextarea" aria-label="Create a post">
+            <div class="composer-avatar" aria-hidden="true"><i class="bi bi-pencil-square"></i></div>
+            <div class="composer-content">
+                <p class="composer-heading">What’s on your mind?</p>
+                <div id="composer-root"></div>
+            </div>
+        </section>
+
+        <div id="feed-status" class="feed-status" role="status" aria-live="polite"></div>
+        <div id="card-holder" class="post-list"></div>
+        <nav class="pagination-nav" aria-label="Feed pages">
+            <ul class="pagination justify-content-center"></ul>
+        </nav>
+    </section>
+</div>
 {% endblock %}
